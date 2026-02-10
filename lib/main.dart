@@ -1,61 +1,57 @@
-import 'package:creative/entries/desktop_entry.dart';
-import 'package:creative/login/desktop_login.dart';
-import 'package:creative/login/mobile_login.dart';
-import 'package:creative/login/responsive_login.dart';
-import 'package:creative/login/tablet_login.dart';
-import 'package:creative/responsive/desktop_body.dart';
-import 'package:creative/responsive/mobile_body.dart';
-import 'package:creative/responsive/responsive_layout.dart';
-import 'package:creative/responsive/tablet_body.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_core_web/firebase_core_web.dart';
 import 'package:flutter/material.dart';
-import 'package:creative/entries/desktop_entry.dart';
+import 'package:creative/theme/app_theme.dart';
+import 'package:creative/screens/habit_dashboard.dart';
+import 'package:creative/screens/life_calendar_screen.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-      options: const FirebaseOptions(
-          apiKey: "AIzaSyCUIfK8LWM003BktIGwfyfB5k1U_upBbZ4",
-          appId: "1:438572660158:web:dd0473f27ef801081a75ef",
-          messagingSenderId: "438572660158",
-          projectId: "creative-by-pixeltech"));
-  runApp(const MyApp());
+  runApp(const CreativeApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class CreativeApp extends StatelessWidget {
+  final ThemeData? theme;
+  const CreativeApp({super.key, this.theme});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Creative by PixelTech',
-      darkTheme: ThemeData(brightness: Brightness.dark),
-      routes: <String, WidgetBuilder>{
-        '/login': (BuildContext context) => ResponsiveLogin(
-            mobileBody: const MobileLogin(),
-            tabletBody: const TabletLogin(),
-            desktopBody: const DesktopLogin()),
-        '/dashboard': (BuildContext context) => ResponsiveLayout(
-            mobileBody: const MobileScaffold(),
-            tabletBody: const TabletScaffold(),
-            desktopBody: const DesktopScaffold()),
-        '/entry': (BuildContext context) => const DesktopEntries(),
-      },
+      title: 'LifeGrid',
       debugShowCheckedModeBanner: false,
-      home: StreamBuilder(builder: (context, snapshot) {
-        if (snapshot.hasData) {
-          return ResponsiveLayout(
-              mobileBody: const MobileScaffold(),
-              tabletBody: const TabletScaffold(),
-              desktopBody: const DesktopScaffold());
-        } else {
-          return ResponsiveLogin(
-              mobileBody: const MobileLogin(),
-              tabletBody: const TabletLogin(),
-              desktopBody: const DesktopLogin());
-        }
-      }),
+      theme: theme ?? AppTheme.darkTheme,
+      home: const MainNavigation(),
+    );
+  }
+}
+
+class MainNavigation extends StatefulWidget {
+  const MainNavigation({Key? key}) : super(key: key);
+
+  @override
+  State<MainNavigation> createState() => _MainNavigationState();
+}
+
+class _MainNavigationState extends State<MainNavigation> {
+  int _currentIndex = 0;
+  final List<Widget> _screens = [
+    const HabitDashboard(),
+    const LifeCalendarScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _screens[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) => setState(() => _currentIndex = index),
+        backgroundColor: Colors.black,
+        selectedItemColor: Color(0xFF39D353),
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Goals'),
+          BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: 'Life'),
+        ],
+      ),
     );
   }
 }
