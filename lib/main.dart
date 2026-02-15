@@ -7,6 +7,7 @@ import 'package:creative/responsive/desktop_body.dart';
 import 'package:creative/responsive/mobile_body.dart';
 import 'package:creative/responsive/responsive_layout.dart';
 import 'package:creative/responsive/tablet_body.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_core_web/firebase_core_web.dart';
 import 'package:flutter/material.dart';
@@ -43,8 +44,10 @@ class MyApp extends StatelessWidget {
         '/entry': (BuildContext context) => const DesktopEntries(),
       },
       debugShowCheckedModeBanner: false,
-      home: StreamBuilder(builder: (context, snapshot) {
-        if (snapshot.hasData) {
+      home: StreamBuilder(
+          stream: FirebaseAuth.instance.authStateChanges(),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
           return ResponsiveLayout(
               mobileBody: const MobileScaffold(),
               tabletBody: const TabletScaffold(),

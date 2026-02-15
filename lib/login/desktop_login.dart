@@ -160,7 +160,7 @@ class _DesktopLoginState extends State<DesktopLogin> {
                             padding: const EdgeInsets.all(8),
                             child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  primary: Color.fromRGBO(99, 102, 241, 1),
+                                  backgroundColor: Color.fromRGBO(99, 102, 241, 1),
                                   padding: EdgeInsets.symmetric(
                                       horizontal: 100, vertical: 20),
                                   // textStyle: TextStyle(

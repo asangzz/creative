@@ -1,7 +1,5 @@
-import 'package:creative/services/functions/authFunction.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 FirebaseAuth auth = FirebaseAuth.instance;
 
@@ -9,84 +7,80 @@ signOut() async {
   await FirebaseAuth.instance.signOut();
 }
 
-var defaultBackgroundColor = Color.fromRGBO(13, 15, 27, 1);
-var appBarColor = const Color.fromRGBO(32, 21, 54, 1);
+var defaultBackgroundColor = const Color(0xFF0D0F1B);
+var appBarColor = const Color(0xFF111322);
+
 var myAppBar = AppBar(
   backgroundColor: appBarColor,
-  title: Text(' '),
+  title: const Text('Life Grid'),
   centerTitle: false,
 );
-var drawerTextColor = TextStyle(
+
+var drawerTextColor = const TextStyle(
   color: Colors.white,
 );
+
 var tilePadding = const EdgeInsets.only(left: 8.0, right: 8, top: 8);
+
 var myDrawer = Drawer(
-  backgroundColor: const Color.fromRGBO(107, 86, 139, 1),
+  backgroundColor: const Color(0xFF111322),
   elevation: 0,
   child: Column(
     children: [
-      Center(
-        // padding: tilePadding,
-        child: ListTile(
-          title: Text(
-            'Hi Asang Borkar',
-            style: drawerTextColor,
-          ),
-        ),
-      ),
-      DrawerHeader(
-        child: Icon(
-          Icons.favorite,
-          color: const Color.fromRGBO(13, 15, 27, 1),
-          size: 64,
-        ),
-      ),
-      Padding(
-        padding: tilePadding,
-        child: ListTile(
-          leading: Icon(Icons.home),
-          title: Text(
-            'D A S H B O A R D',
-            style: drawerTextColor,
-          ),
-        ),
-      ),
-      Padding(
-        padding: tilePadding,
-        child: ListTile(
-          leading: Icon(Icons.settings),
-          title: Text(
-            'S E T T I N G S',
-            style: drawerTextColor,
-          ),
-        ),
-      ),
-      Padding(
-        padding: tilePadding,
-        child: ListTile(
-          leading: Icon(Icons.info),
-          title: Text(
-            'A B O U T',
-            style: drawerTextColor,
-          ),
-        ),
-      ),
-      TextButton(
-        onPressed: () {
-          FirebaseAuth.instance.signOut();
-        },
-        child: TextButton(
-          onPressed: signOut,
-          child: Padding(
-            padding: tilePadding,
-            child: ListTile(
-              leading: Icon(Icons.logout),
-              title: Text(
-                'L O G O U T',
-                style: drawerTextColor,
-              ),
+      const DrawerHeader(
+        child: Center(
+          child: Text(
+            'Life Grid',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
             ),
           ),
+        ),
+      ),
+      Padding(
+        padding: tilePadding,
+        child: ListTile(
+          leading: const Icon(Icons.grid_view, color: Colors.white),
+          title: Text('L I F E', style: drawerTextColor),
+        ),
+      ),
+      Padding(
+        padding: tilePadding,
+        child: ListTile(
+          leading: const Icon(Icons.calendar_today, color: Colors.white),
+          title: Text('Y E A R', style: drawerTextColor),
+        ),
+      ),
+      Padding(
+        padding: tilePadding,
+        child: ListTile(
+          leading: const Icon(Icons.calendar_month, color: Colors.white),
+          title: Text('M O N T H', style: drawerTextColor),
+        ),
+      ),
+      Padding(
+        padding: tilePadding,
+        child: ListTile(
+          leading: const Icon(Icons.view_week, color: Colors.white),
+          title: Text('W E E K', style: drawerTextColor),
+        ),
+      ),
+      Padding(
+        padding: tilePadding,
+        child: ListTile(
+          leading: const Icon(Icons.today, color: Colors.white),
+          title: Text('D A Y', style: drawerTextColor),
+        ),
+      ),
+      const Spacer(),
+      Padding(
+        padding: tilePadding,
+        child: ListTile(
+          onTap: signOut,
+          leading: const Icon(Icons.logout, color: Colors.white),
+          title: Text('L O G O U T', style: drawerTextColor),
         ),
       ),
     ],
